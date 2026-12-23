@@ -23,8 +23,6 @@
     <link href="/style.css" rel="stylesheet" />
     <link href="/site-icon.png" rel="icon" sizes="192x192" />
     <link href="/site-icon-apple.png" rel="apple-touch-icon" />
-    <script src="/node_modules/jquery/dist/jquery.min.js"></script>
-    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/ghosts.js"></script>
   </head>
   <body class="scanlines">
@@ -56,10 +54,12 @@
       </div>
     </div>
     <script>
-      $(function () {
-        $("#closeButton").on("click", function () {
-          window.close();
-        });
+      document.addEventListener("DOMContentLoaded", function () {
+        document
+          .getElementById("closeButton")
+          .addEventListener("click", function () {
+            window.close();
+          });
 
         const params = new Proxy(new URLSearchParams(window.location.search), {
           get: (searchParams, prop) => searchParams.get(prop),
@@ -67,15 +67,16 @@
         var ghostKey = params.key;
         foundGhost = ghostData.find((x) => x.key === ghostKey);
         if (foundGhost == null || foundGhost == undefined) {
-          $("#ghostClue").html(
-            "Hello? Who is this? Ah, must be a wrong number. Sorry!",
-          );
+          document.getElementById("ghostClue").innerHTML =
+            "Hello? Who is this? Ah, must be a wrong number. Sorry!";
           return;
         }
 
-        $("#ghostClue").html(foundGhost.clue);
+        document.getElementById("ghostClue").innerHTML = foundGhost.clue;
         if (foundGhost.ghost != "") {
-          $("#ghostSpeaker").attr("src", `/ghosts/${foundGhost.ghost}`);
+          document
+            .getElementById("ghostSpeaker")
+            .setAttribute("src", `/ghosts/${foundGhost.ghost}`);
         }
 
         const postcardKeys = ["j0zjj2dt", "", "70d22px4", "xde2xo8f"];
